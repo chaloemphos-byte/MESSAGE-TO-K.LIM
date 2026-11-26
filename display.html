@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>MESSAGE TO K.LIM ♡ — LIVE</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%92%99%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* ============ MESSAGE TO K.LIM ♡ — shared design system ============ */
+:root{
+  --navy:#14264A; --navy-dark:#101B35; --blue:#2867C7; --gold:#D6B15C;
+  --gold-light:#F1DC9E; --gold-deep:#B68E3A; --cream:#F8F3E9; --white:#FFFFFF; --light-blue:#EAF2FF;
+  --ink:#1B2B4D; --muted:#5D6B86;
+  --font-body:'IBM Plex Sans Thai', 'Noto Sans Thai', system-ui, sans-serif;
+  --font-serif:'Playfair Display', 'Noto Serif Thai', Georgia, serif;
+  --font-name:'Playfair Display', 'Noto Serif Thai', Georgia, serif;
+  --font-script:'Great Vibes', 'Playfair Display', cursive;
+  --gold-text:linear-gradient(180deg,#FFF3C9 0%,#F1DC9E 30%,#D6B15C 62%,#B68E3A 100%);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font-body);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.gold-text{background:var(--gold-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Message card (identical on the guest preview and the LED screen) ---------- */
+.mcard{
+  position:relative;width:380px;height:330px;padding:26px 26px 22px;
+  border-radius:26px;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 60%),
+    linear-gradient(160deg,#FFFFFF 0%,#F3F8FF 55%,#E6F0FF 100%);
+  border:1.5px solid rgba(214,177,92,.75);
+  box-shadow:
+    0 0 0 5px rgba(255,255,255,.10),
+    0 0 26px rgba(150,195,255,.45),
+    0 18px 40px rgba(6,14,34,.45),
+    inset 0 0 0 1px rgba(255,255,255,.9);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.mcard::before{ /* inner gold hairline */
+  content:"";position:absolute;inset:7px;border-radius:20px;border:1px solid rgba(214,177,92,.35);pointer-events:none
+}
+.mcard::after{ /* soft corner sparkle */
+  content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(214,177,92,.22),rgba(214,177,92,0) 70%);pointer-events:none
+}
+.mcard-head{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+.mcard-photo{
+  flex:0 0 auto;width:104px;height:104px;border-radius:50%;padding:4px;
+  background:conic-gradient(from 210deg,#F1DC9E,#D6B15C,#B68E3A,#F1DC9E,#D6B15C);
+  box-shadow:0 6px 16px rgba(20,38,74,.25)
+}
+.mcard-photo img,.mcard-photo .mcard-initial{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 30%;display:block;
+  border:3px solid #fff;background:#EAF2FF
+}
+.mcard-initial{display:flex!important;align-items:center;justify-content:center;font-family:var(--font-name);
+  font-size:42px;font-weight:600;color:var(--navy);background:linear-gradient(160deg,#EAF2FF,#cfe0ff)!important}
+.mcard-namebox{min-width:0;flex:1}
+.mcard-from{font-family:var(--font-body);font-size:12px;letter-spacing:3px;font-weight:600;color:var(--gold-deep);text-transform:uppercase}
+.mcard-name{
+  font-family:var(--font-name);font-weight:600;font-size:26px;line-height:1.25;color:var(--navy);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word
+}
+.mcard-rule{height:1px;margin:14px 0 10px;background:linear-gradient(90deg,rgba(214,177,92,0),rgba(214,177,92,.9),rgba(214,177,92,0));position:relative;z-index:1}
+.mcard-rule::after{content:"♡";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);
+  font-size:13px;line-height:1;color:var(--gold);background:#F6F9FF;padding:0 8px}
+.mcard-msg{flex:1;min-height:0;position:relative;z-index:1;display:flex;align-items:center}
+.mcard-msg p{
+  margin:0;width:100%;font-family:var(--font-body);font-weight:500;color:var(--ink);
+  font-size:22px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;text-align:left
+}
+.mcard-heart{position:absolute;right:20px;top:18px;z-index:2;font-size:22px;color:#E86C8E;
+  filter:drop-shadow(0 2px 4px rgba(232,108,142,.35))}
+.mcard-heart-sm{position:absolute;right:24px;bottom:16px;z-index:2;font-size:15px;color:#6FA3F0;opacity:.85}
+.mcard-new{
+  position:absolute;left:50%;top:-1px;transform:translateX(-50%);z-index:3;
+  padding:4px 16px 5px;border-radius:0 0 12px 12px;font-size:13px;font-weight:600;letter-spacing:3px;
+  color:var(--navy-dark);background:linear-gradient(180deg,#F6E4AE,#D6B15C);box-shadow:0 4px 10px rgba(182,142,58,.4);
+  opacity:0;transition:opacity .6s
+}
+.mcard.is-new .mcard-new{opacity:1}
+.mcard.is-placeholder .mcard-name,.mcard.is-placeholder .mcard-msg p{color:#9AA6BE}
+
+/* Arch frame for the K. Lim mascot (artwork shown unaltered inside) */
+.arch{
+  position:relative;overflow:hidden;
+  border-radius:999px 999px 28px 28px;
+  background:radial-gradient(90% 60% at 50% 35%,#FDEEDF 0%,#F6E2CE 55%,#EFD6BE 100%);
+  border:3px solid var(--gold);
+  box-shadow:0 0 0 8px rgba(214,177,92,.16),0 0 60px rgba(214,177,92,.35),0 30px 60px rgba(4,10,28,.55);
+}
+.arch::before{content:"";position:absolute;inset:10px;border-radius:999px 999px 20px 20px;border:1px solid rgba(182,142,58,.45);z-index:2;pointer-events:none}
+.arch img{position:absolute;left:50%;bottom:0;height:96%;width:auto;transform:translateX(-50%);
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);
+          mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%)}
+</style>
+
+<style>
+html,body{width:100%;height:100%;overflow:hidden;background:#070E20;cursor:none}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;
+  background:
+    radial-gradient(60% 70% at 66% 48%, rgba(40,103,199,.95) 0%, rgba(40,103,199,.35) 45%, rgba(40,103,199,0) 75%),
+    radial-gradient(40% 50% at 12% 90%, rgba(40,103,199,.35), rgba(40,103,199,0) 70%),
+    linear-gradient(180deg,#101B35 0%,#14264A 50%,#101B35 100%)}
+.layer{position:absolute;inset:0;pointer-events:none}
+#fx{position:absolute;inset:0;width:1920px;height:1080px}
+
+/* gold light trails */
+.trails path{fill:none;stroke-linecap:round}
+.trail-glow{stroke:url(#goldFade);stroke-width:10;opacity:.10}
+.trail-line{stroke:url(#goldFade);stroke-width:1.6;opacity:.65}
+.trail-run{stroke:#FFF3C9;stroke-width:3.2;stroke-dasharray:90 2600;animation:run 14s linear infinite;opacity:.9}
+.trail-run.b{animation-duration:19s;animation-delay:-6s}
+.trail-run.c{animation-duration:23s;animation-delay:-11s;stroke-width:2.4}
+@keyframes run{from{stroke-dashoffset:2690}to{stroke-dashoffset:0}}
+
+/* header */
+.header{position:absolute;left:600px;right:40px;top:34px;text-align:center;z-index:5}
+.kicker{font-size:18px;letter-spacing:7px;color:var(--gold-light);font-weight:500;opacity:.9}
+.kicker i{display:inline-block;width:70px;height:1px;vertical-align:middle;margin:0 18px;background:linear-gradient(90deg,transparent,#D6B15C,transparent)}
+.title{font-family:var(--font-serif);font-weight:700;font-size:76px;letter-spacing:6px;line-height:1.05;margin:8px 0 0;
+  filter:drop-shadow(0 4px 18px rgba(214,177,92,.35))}
+.title .heart{color:#F2A0B8;-webkit-text-fill-color:#F2A0B8;font-size:70px;display:inline-block;animation:beat 2.4s ease-in-out infinite;margin-left:10px}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.15)}24%{transform:scale(1)}36%{transform:scale(1.1)}}
+.subtitle{font-family:var(--font-script);font-size:46px;color:#fff;margin-top:8px;text-shadow:0 2px 14px rgba(40,103,199,.8)}
+
+/* mascot */
+.mascot-wrap{position:absolute;left:62px;top:150px;width:480px;height:850px;z-index:4}
+.mascot-wrap .arch{position:absolute;inset:0}
+.mascot-wrap .arch img{animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
+.halo{position:absolute;left:-30px;right:-30px;top:-30px;bottom:40px;border-radius:999px 999px 40px 40px;
+  background:radial-gradient(closest-side,rgba(214,177,92,.35),rgba(214,177,92,0));animation:halo 5s ease-in-out infinite;z-index:-1}
+@keyframes halo{0%,100%{opacity:.6}50%{opacity:1}}
+.plaque{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);z-index:6;white-space:nowrap;
+  padding:12px 40px 13px;border-radius:999px;background:linear-gradient(180deg,#1B3263,#101B35);border:2px solid var(--gold);
+  box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 24px rgba(214,177,92,.35);font-family:var(--font-serif);font-size:30px;letter-spacing:6px;font-weight:600}
+.orbit{position:absolute;color:#F1DC9E;text-shadow:0 0 12px rgba(241,220,158,.9);animation:tw 3.6s ease-in-out infinite;z-index:7}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+
+/* flowers */
+.flowers{position:absolute;z-index:3;pointer-events:none;opacity:.95}
+
+/* cards */
+#cards{position:absolute;left:600px;top:236px;width:1290px;height:730px;z-index:5}
+.slot{position:absolute;width:380px;height:330px;animation:float var(--fd,7s) ease-in-out infinite alternate;animation-delay:var(--fdl,0s)}
+@keyframes float{from{transform:translateY(-7px) rotate(var(--rot,0deg))}to{transform:translateY(7px) rotate(calc(var(--rot,0deg) * -0.4))}}
+.slot .scaler{position:absolute;left:0;top:0;width:380px;height:330px;transform-origin:0 0}
+.slot .mcard{position:absolute;left:0;top:0}
+.mcard.enter{animation:cardIn 1.5s cubic-bezier(.16,.84,.24,1) both}
+.mcard.exit{animation:cardOut 1s cubic-bezier(.5,0,.75,0) both}
+@keyframes cardIn{0%{opacity:0;transform:translate(60px,70px) scale(.78);filter:blur(8px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none}}
+@keyframes cardOut{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(-30px,-60px) scale(.9);filter:blur(4px)}}
+.mcard.is-new{animation:cardIn 1.5s cubic-bezier(.16,.84,.24,1) both, glow 2.2s ease-in-out 1.4s 4}
+@keyframes glow{0%,100%{box-shadow:0 0 0 5px rgba(255,255,255,.10),0 0 26px rgba(150,195,255,.45),0 18px 40px rgba(6,14,34,.45)}
+  50%{box-shadow:0 0 0 6px rgba(214,177,92,.55),0 0 60px rgba(241,220,158,.85),0 18px 40px rgba(6,14,34,.45)}}
+
+/* empty state */
+#empty{position:absolute;left:600px;top:236px;width:1290px;height:730px;z-index:5;display:flex;align-items:center;justify-content:center;gap:70px;transition:opacity 1s}
+#empty.hide{opacity:0;pointer-events:none}
+.empty-text{max-width:660px;color:#fff}
+.empty-text .env{font-size:84px;color:var(--gold);text-shadow:0 0 40px rgba(214,177,92,.8);animation:beat 2.4s ease-in-out infinite;display:inline-block}
+.empty-text h2{font-family:var(--font-serif);font-size:52px;line-height:1.2;margin:14px 0 12px;font-weight:600}
+.empty-text p{font-size:26px;color:#C8D7F2;margin:0;line-height:1.5}
+.qr-big{background:#fff;border-radius:28px;padding:22px;box-shadow:0 0 0 4px var(--gold),0 0 60px rgba(214,177,92,.45);text-align:center}
+.qr-big canvas{width:330px;height:330px;display:block}
+.qr-big div{font-weight:600;letter-spacing:3px;color:var(--navy);margin-top:8px;font-size:18px}
+
+/* footer */
+.footer{position:absolute;left:600px;right:40px;bottom:26px;z-index:5;display:flex;align-items:center;justify-content:center}
+.footer .tag{font-family:var(--font-serif);font-size:28px;letter-spacing:9px;font-weight:600}
+.footer i{display:inline-block;width:120px;height:1px;margin:0 26px;background:linear-gradient(90deg,transparent,#D6B15C,transparent)}
+.count{position:absolute;left:62px;bottom:28px;z-index:6;color:#C8D7F2;font-size:22px;letter-spacing:2px;width:480px;text-align:center}
+.count b{color:var(--gold-light);font-size:28px;font-family:var(--font-serif)}
+.status{position:absolute;right:34px;bottom:30px;z-index:7;font-size:15px;letter-spacing:2px;color:#9FB4DA;display:flex;align-items:center;gap:8px}
+.status .dot{width:10px;height:10px;border-radius:50%;background:#4ADE80;box-shadow:0 0 10px #4ADE80}
+.status.off .dot{background:#F5B94A;box-shadow:0 0 10px #F5B94A;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+
+/* small QR badge (top right) */
+.qr-badge{position:absolute;right:40px;top:34px;z-index:7;background:#fff;border-radius:18px;padding:10px 10px 6px;text-align:center;
+  box-shadow:0 0 0 3px var(--gold),0 10px 30px rgba(0,0,0,.4)}
+.qr-badge canvas{width:132px;height:132px;display:block}
+.qr-badge div{font-size:12px;font-weight:600;letter-spacing:1.5px;color:var(--navy);margin-top:2px}
+.qr-badge.hide,.no-qr .qr-badge{display:none}
+</style>
+</head>
+<body>
+<script src="config.js"></script>
+<script src="mascot.js"></script>
+<script src="qrlib.js"></script>
+<script src="cardkit.js"></script>
+
+<div id="stage">
+  <canvas id="fx" width="1920" height="1080"></canvas>
+
+  <svg class="layer trails" viewBox="0 0 1920 1080" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldFade" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#D6B15C" stop-opacity="0"/><stop offset=".3" stop-color="#F1DC9E"/>
+        <stop offset=".7" stop-color="#D6B15C"/><stop offset="1" stop-color="#D6B15C" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g>
+      <path class="trail-glow" d="M-40 760 C 300 620, 620 900, 980 700 S 1560 420, 1980 520"/>
+      <path class="trail-line" d="M-40 760 C 300 620, 620 900, 980 700 S 1560 420, 1980 520"/>
+      <path class="trail-run"  d="M-40 760 C 300 620, 620 900, 980 700 S 1560 420, 1980 520"/>
+      <path class="trail-line" style="opacity:.35" d="M-40 860 C 420 760, 760 980, 1180 820 S 1700 700, 1980 760"/>
+      <path class="trail-run b" d="M-40 860 C 420 760, 760 980, 1180 820 S 1700 700, 1980 760"/>
+      <path class="trail-glow" d="M560 230 C 900 150, 1240 300, 1560 200 S 1880 160, 1980 190"/>
+      <path class="trail-line" style="opacity:.4" d="M560 230 C 900 150, 1240 300, 1560 200 S 1880 160, 1980 190"/>
+      <path class="trail-run c" d="M560 230 C 900 150, 1240 300, 1560 200 S 1880 160, 1980 190"/>
+    </g>
+  </svg>
+
+  <div class="header">
+    <div class="kicker"><i></i>FAREWELL CELEBRATION · K. LIM · 18.12.2026<i></i></div>
+    <h1 class="title"><span class="gold-text">MESSAGE TO K.LIM</span><span class="heart">♡</span></h1>
+    <div class="subtitle">Share Your Words for Lim.</div>
+  </div>
+
+  <div class="mascot-wrap">
+    <div class="halo"></div>
+    <div class="arch"><img id="mascot" alt="K. Lim"></div>
+    <div class="plaque"><span class="gold-text">K. LIM ♡</span></div>
+    <span class="orbit" style="left:-22px;top:120px;font-size:30px">✦</span>
+    <span class="orbit" style="right:-18px;top:250px;font-size:22px;animation-delay:1.2s">✦</span>
+    <span class="orbit" style="left:-10px;top:520px;font-size:18px;animation-delay:2.1s;color:#F2A0B8">♥</span>
+    <span class="orbit" style="right:-26px;top:620px;font-size:26px;animation-delay:.6s">✦</span>
+  </div>
+
+  <!-- floral decorations: behind the arch corners + top-left corner -->
+  <svg class="flowers" style="left:-6px;top:800px" width="230" height="180" viewBox="0 0 300 230" aria-hidden="true"><use href="#bouquet"/></svg>
+  <svg class="flowers" style="left:380px;top:790px;transform:scaleX(-1)" width="220" height="170" viewBox="0 0 300 230" aria-hidden="true"><use href="#bouquet"/></svg>
+  <svg class="flowers" style="left:-20px;top:-30px;transform:rotate(180deg) scaleX(-1)" width="250" height="190" viewBox="0 0 300 230" aria-hidden="true"><use href="#bouquet"/></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="petalW" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EEF9"/></radialGradient>
+      <radialGradient id="petalB" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#9CC3FF"/><stop offset="1" stop-color="#3F78D6"/></radialGradient>
+      <radialGradient id="petalC" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#FFF7E6"/><stop offset="1" stop-color="#F1DFC0"/></radialGradient>
+      <g id="fW"><g fill="url(#petalW)"><ellipse rx="9" ry="17" cy="-14"/><ellipse rx="9" ry="17" cy="-14" transform="rotate(72)"/><ellipse rx="9" ry="17" cy="-14" transform="rotate(144)"/><ellipse rx="9" ry="17" cy="-14" transform="rotate(216)"/><ellipse rx="9" ry="17" cy="-14" transform="rotate(288)"/></g><circle r="6" fill="#E9C76E"/></g>
+      <g id="fB"><g fill="url(#petalB)"><ellipse rx="6" ry="10" cy="-8"/><ellipse rx="6" ry="10" cy="-8" transform="rotate(90)"/><ellipse rx="6" ry="10" cy="-8" transform="rotate(180)"/><ellipse rx="6" ry="10" cy="-8" transform="rotate(270)"/></g><circle r="3.5" fill="#FFF3C9"/></g>
+      <g id="fC"><g fill="url(#petalC)"><ellipse rx="11" ry="20" cy="-16"/><ellipse rx="11" ry="20" cy="-16" transform="rotate(60)"/><ellipse rx="11" ry="20" cy="-16" transform="rotate(120)"/><ellipse rx="11" ry="20" cy="-16" transform="rotate(180)"/><ellipse rx="11" ry="20" cy="-16" transform="rotate(240)"/><ellipse rx="11" ry="20" cy="-16" transform="rotate(300)"/></g><circle r="8" fill="#D6B15C"/><circle r="4" fill="#F1DC9E"/></g>
+      <g id="leaf"><path d="M0 0 C 14 -10, 34 -8, 44 0 C 34 8, 14 10, 0 0Z" fill="#5E8B7E" opacity=".85"/></g>
+      <g id="bouquet">
+        <use href="#leaf" transform="translate(60 170) rotate(-150)"/><use href="#leaf" transform="translate(150 150) rotate(-40)"/>
+        <use href="#leaf" transform="translate(220 180) rotate(-20)"/><use href="#leaf" transform="translate(100 120) rotate(-110)"/>
+        <use href="#fC" transform="translate(110 160) scale(1.25)"/><use href="#fW" transform="translate(185 150)"/>
+        <use href="#fW" transform="translate(55 125) scale(.9)"/><use href="#fB" transform="translate(150 105)"/>
+        <use href="#fB" transform="translate(235 135) scale(.9)"/><use href="#fB" transform="translate(30 170) scale(1.1)"/>
+        <use href="#fW" transform="translate(250 200) scale(.8)"/><use href="#fC" transform="translate(190 210) scale(.8)"/>
+        <use href="#fB" transform="translate(95 205) scale(.8)"/><use href="#fW" transform="translate(140 215) scale(.7)"/>
+      </g>
+    </defs>
+  </svg>
+
+  <div id="empty">
+    <div class="empty-text">
+      <span class="env">♡</span>
+      <h2 class="gold-text">Waiting for the first memory…</h2>
+      <p>Scan the QR code and share your photo, your name and a few words for Lim.<br><span style="font-size:22px">สแกน QR เพื่อร่วมส่งรูปและข้อความถึงคุณลิม</span></p>
+    </div>
+    <div class="qr-big"><canvas id="qrBig"></canvas><div>SCAN TO SHARE ♡</div></div>
+  </div>
+
+  <div id="cards"></div>
+
+  <div class="qr-badge hide" id="qrBadge"><canvas id="qrSmall"></canvas><div>SCAN TO SHARE ♡</div></div>
+
+  <div class="count" id="count"></div>
+  <div class="footer"><i></i><span class="tag gold-text">EVERY FACE, EVERY WORD, EVERY MEMORY.</span><i></i></div>
+  <div class="status" id="status"><span class="dot"></span><span id="statusText">LIVE</span></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  // ================= SETTINGS =================
+  var POLL_MS = 3000;          // check for new messages every 3 seconds
+  var params = new URLSearchParams(location.search);
+  // HOW MANY CARDS AT ONCE: 6, 8 or 12.  Default 8.  Or add &cards=12 to the display link.
+  var CARD_COUNT = [6, 8, 12].indexOf(parseInt(params.get('cards'), 10)) !== -1 ? parseInt(params.get('cards'), 10) : 8;
+  var ROTATE_MS = Math.round(39000 / CARD_COUNT); // one card changes every ~4.9 s (8 cards) / ~3.3 s (12 cards)
+  var NEW_CARD_GAP_MS = 2200;  // brand-new messages jump the queue, one every 2.2 s
+  var MIN_ON_SCREEN_MS = 9000; // a card stays at least this long
+  var HIDDEN_CHECK_MS = 30000; // check for cards marked HIDDEN in the sheet
+  var GUEST_URL = new URL('./', location.href).href;
+
+  // Grid layout inside the 1290 x 730 card area (never overlaps the title, mascot or footer)
+  var LAYOUT = { 6: [3, 2], 8: [4, 2], 12: [4, 3] }[CARD_COUNT];
+  var AREA_W = 1290, AREA_H = 730, GAP = 26;
+  var COLS = LAYOUT[0], ROWS = LAYOUT[1];
+  var cellW = (AREA_W - GAP * (COLS - 1)) / COLS, cellH = (AREA_H - GAP * (ROWS - 1)) / ROWS;
+  var CARD_SCALE = Math.min(cellW / 380, cellH / 330, 1);
+  var cardW = 380 * CARD_SCALE, cardH = 330 * CARD_SCALE;
+  var ROTS = [-1.6, 1.1, -0.9, 1.3, -1.2, 0.9, 1.4, -1.0, 0.8, -1.4, 1.0, -0.7];
+  var SLOT_POS = [];
+  for (var r = 0; r < ROWS; r++) {
+    for (var c = 0; c < COLS; c++) {
+      var spareY = cellH - cardH, spareX = cellW - cardW;
+      SLOT_POS.push({
+        x: Math.round(c * (cellW + GAP) + spareX / 2),
+        y: Math.round(r * (cellH + GAP) + (c % 2 ? spareY * 0.8 : spareY * 0.2)),   // gentle stagger
+        rot: ROTS[(r * COLS + c) % ROTS.length]
+      });
+    }
+  }
+
+  // ================= STATE =================
+  var all = [];            // every message received (kept for the whole night)
+  var byId = {};           // id -> message (prevents duplicate cards)
+  var priority = [];       // ids of brand-new messages waiting for their first appearance
+  var hidden = {};         // ids marked HIDDEN in the sheet
+  var cyclePtr = 0;        // round-robin pointer through `all`
+  var cursor = 0, total = 0, initialDone = false, failures = 0, lastSwap = 0;
+  var slots = SLOT_POS.map(function (p, i) {
+    var el = document.createElement('div');
+    el.className = 'slot';
+    el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
+    el.style.width = cardW + 'px'; el.style.height = cardH + 'px';
+    var scaler = document.createElement('div');
+    scaler.className = 'scaler';
+    scaler.style.transform = 'scale(' + CARD_SCALE + ')';
+    el.appendChild(scaler);
+    el.style.setProperty('--rot', p.rot + 'deg');
+    el.style.setProperty('--fd', (6 + i * 0.7) + 's');
+    el.style.setProperty('--fdl', (-i * 1.3) + 's');
+    document.getElementById('cards').appendChild(el);
+    return { el: el, box: scaler, id: null, since: 0 };
+  });
+
+  // ================= STAGE SCALING (fits any 16:9 screen) =================
+  var stage = document.getElementById('stage');
+  // &safe=5 shrinks the picture 5% so TVs that crop the edges ("overscan") don't cut anything off
+  var SAFE = Math.min(15, Math.max(0, parseFloat(params.get('safe')) || 0)) / 100;
+  function fit() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080) * (1 - SAFE);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+
+  // ================= MASCOT & QR =================
+  var mascot = document.getElementById('mascot');
+  mascot.src = window.MASCOT_SRC;
+  try {
+    MTL.drawQR(document.getElementById('qrBig'), GUEST_URL, { size: 660 });
+    MTL.drawQR(document.getElementById('qrSmall'), GUEST_URL, { size: 264 });
+  } catch (e) { console.warn('QR', e); }
+  var showBadge = params.get('qr') !== '0';
+
+  // ================= POLLING (incremental, auto-reconnect) =================
+  function poll() {
+    MTL.callServer('getUpdates', cursor).then(function (res) {
+      setOnline(true); failures = 0;
+      if (res.reset) { cursor = 0; return schedule(200); }
+      (res.items || []).forEach(function (m) { addMessage(m, initialDone); });
+      cursor = res.cursor; total = res.total;
+      updateCount();
+      if (res.more) return schedule(250);         // still catching up
+      initialDone = true;
+      schedule(POLL_MS);
+    }).catch(function (err) {
+      failures++;
+      console.warn('Poll failed (' + failures + ')', err);
+      setOnline(false);
+      schedule(Math.min(POLL_MS * Math.pow(2, failures - 1), 30000));   // 3s, 6s, 12s, 24s, 30s…
+    });
+  }
+  var pollTimer;
+  function schedule(ms) { clearTimeout(pollTimer); pollTimer = setTimeout(poll, ms); }
+  window.addEventListener('online', function () { schedule(300); });
+
+  function checkHidden() {
+    MTL.callServer('getHiddenIds').then(function (ids) {
+      var map = {}; (ids || []).forEach(function (id) { map[id] = true; });
+      hidden = map;
+      all = all.filter(function (m) { return !hidden[m.id]; });
+      priority = priority.filter(function (id) { return !hidden[id]; });
+      slots.forEach(function (s) { if (s.id && hidden[s.id]) swap(s, nextMessage(), false); });
+      updateCount();
+    }).catch(function () {}).then(function () { setTimeout(checkHidden, HIDDEN_CHECK_MS); });
+  }
+
+  function addMessage(m, isLive) {
+    if (!m || !m.id || byId[m.id] || hidden[m.id]) return;     // no duplicate cards
+    byId[m.id] = m;
+    all.push(m);
+    if (isLive) priority.push(m.id);
+    if (m.photo) { var pre = new Image(); pre.src = m.photo; }  // decode before it appears
+  }
+
+  // ================= ROTATION ENGINE =================
+  function onScreen(id) { return slots.some(function (s) { return s.id === id; }); }
+  function nextMessage() {
+    while (priority.length) {
+      var id = priority.shift();
+      if (byId[id] && !hidden[id] && !onScreen(id)) return { m: byId[id], isNew: true };
+    }
+    if (!all.length) return null;
+    for (var tries = 0; tries < all.length; tries++) {
+      var m = all[cyclePtr % all.length];
+      cyclePtr = (cyclePtr + 1) % all.length;
+      if (!onScreen(m.id) && !hidden[m.id]) return { m: m, isNew: false };
+    }
+    return null;
+  }
+
+  function swap(slot, pick, animateOut) {
+    var old = slot.box.querySelector('.mcard');
+    if (old) {
+      old.classList.remove('enter', 'is-new');
+      old.classList.add('exit');
+      setTimeout(function () { old.remove(); }, 1000);
+    }
+    slot.id = null;
+    if (!pick) return;
+    slot.id = pick.m.id; slot.since = Date.now();
+    setTimeout(function () {
+      if (slot.id !== pick.m.id) return;
+      var card = MTL.buildCard(pick.m);
+      card.classList.add(pick.isNew ? 'is-new' : 'enter');
+      slot.box.appendChild(card);
+      MTL.fitCardText(card);
+      if (pick.isNew) {
+        burst(slot);
+        setTimeout(function () { card.classList.remove('is-new'); }, 12000);
+      }
+    }, old ? 650 : 0);
+  }
+
+  function tick() {
+    var now = Date.now();
+    var empty = slots.filter(function (s) { return !s.id; });
+    document.getElementById('empty').classList.toggle('hide', all.length > 0);
+    document.getElementById('qrBadge').classList.toggle('hide', !showBadge || all.length === 0);
+
+    if (empty.length && (priority.length || all.length > slots.length - empty.length)) {
+      if (now - lastSwap > 700) {
+        var pick = nextMessage();
+        if (pick) { swap(empty[0], pick); lastSwap = now; }
+      }
+      return;
+    }
+    var eligible = slots.filter(function (s) { return s.id && now - s.since > MIN_ON_SCREEN_MS; });
+    if (!eligible.length) return;
+    var oldest = eligible.reduce(function (a, b) { return a.since <= b.since ? a : b; });
+    var due = (priority.length && now - lastSwap > NEW_CARD_GAP_MS) ||
+              (all.length > slots.length && now - lastSwap > ROTATE_MS);
+    if (!due) return;
+    var next = nextMessage();
+    if (next) { swap(oldest, next, true); lastSwap = now; }
+  }
+  setInterval(tick, 500);
+
+  function updateCount() {
+    var n = all.length;
+    document.getElementById('count').innerHTML = n ? '♡ <b>' + n + '</b> ' + (n === 1 ? 'memory' : 'memories') + ' shared' : '';
+  }
+  function setOnline(on) {
+    document.getElementById('status').classList.toggle('off', !on);
+    document.getElementById('statusText').textContent = on ? 'LIVE' : 'RECONNECTING…';
+  }
+
+  // ================= PARTICLES: sparkles, bokeh, floating hearts =================
+  var fx = document.getElementById('fx'), ctx = fx.getContext('2d');
+  var parts = [], bokeh = [];
+  for (var i = 0; i < 26; i++) bokeh.push({ x: Math.random() * 1920, y: Math.random() * 1080, r: 20 + Math.random() * 70,
+    a: 0.03 + Math.random() * 0.07, vx: (Math.random() - .5) * 0.08, hue: Math.random() < .3 ? 'gold' : 'blue' });
+  for (var j = 0; j < 70; j++) parts.push(sparkle());
+  function sparkle() { return { t: 'spark', x: Math.random() * 1920, y: Math.random() * 1080, s: 1 + Math.random() * 2.2,
+    ph: Math.random() * Math.PI * 2, sp: 0.6 + Math.random() * 1.4, life: Infinity }; }
+  function heart(x, y, burstMode) {
+    var ang = Math.random() * Math.PI * 2, v = burstMode ? 1.2 + Math.random() * 2.2 : 0;
+    return { t: 'heart', x: x, y: y, vx: burstMode ? Math.cos(ang) * v : (Math.random() - .5) * 0.3,
+      vy: burstMode ? Math.sin(ang) * v - 1 : -(0.35 + Math.random() * 0.5), s: 8 + Math.random() * 12,
+      c: ['#F2A0B8', '#D6B15C', '#9CC3FF', '#F1DC9E'][Math.floor(Math.random() * 4)], age: 0, life: burstMode ? 110 : 520 };
+  }
+  function burst(slot) {
+    var r = slot.el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = sr.width / 1920;
+    var cx = (r.left - sr.left + r.width / 2) / k, cy = (r.top - sr.top + r.height / 2) / k;
+    for (var i = 0; i < 26; i++) parts.push(heart(cx, cy, true));
+  }
+  setInterval(function () { if (parts.length < 140) parts.push(heart(620 + Math.random() * 1260, 1100, false)); }, 2600);
+
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min(3, (now - last) / 16.7); last = now;
+    ctx.clearRect(0, 0, 1920, 1080);
+    bokeh.forEach(function (b) {
+      b.x += b.vx * dt; if (b.x < -100) b.x = 2020; if (b.x > 2020) b.x = -100;
+      var g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+      var col = b.hue === 'gold' ? '241,220,158' : '156,195,255';
+      g.addColorStop(0, 'rgba(' + col + ',' + b.a + ')'); g.addColorStop(1, 'rgba(' + col + ',0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.283); ctx.fill();
+    });
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      if (p.t === 'spark') {
+        p.ph += 0.03 * p.sp * dt;
+        var a = Math.max(0, Math.sin(p.ph)); a = a * a;
+        ctx.fillStyle = 'rgba(255,245,214,' + (a * 0.9) + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.s * (0.6 + a), 0, 6.283); ctx.fill();
+        if (a > 0.85 && p.s > 2) {
+          ctx.strokeStyle = 'rgba(255,245,214,' + (a * 0.5) + ')'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(p.x - p.s * 4, p.y); ctx.lineTo(p.x + p.s * 4, p.y);
+          ctx.moveTo(p.x, p.y - p.s * 4); ctx.lineTo(p.x, p.y + p.s * 4); ctx.stroke();
+        }
+      } else {
+        p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.life === 110) { p.vy += 0.03 * dt; p.vx *= 0.99; }
+        var k = 1 - p.age / p.life;
+        if (k <= 0 || p.y < -40) { parts.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.min(1, k * 1.5) * (p.life === 110 ? 0.95 : 0.45);
+        MTL.drawHeart(ctx, p.x, p.y, p.s, p.c);
+        ctx.globalAlpha = 1;
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // ================= OPERATOR KEYS =================
+  // F = try full screen (or use the browser's F11), Q = show/hide the small QR code
+  document.addEventListener('keydown', function (e) {
+    var k = e.key.toLowerCase();
+    if (k === 'f') { try { (document.documentElement.requestFullscreen || function () {}).call(document.documentElement); } catch (x) {} }
+    if (k === 'q') { showBadge = !showBadge; }
+  });
+  try { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function () {}); } catch (e) {}
+
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+    slots.forEach(function (s) { var c = s.el.querySelector('.mcard'); if (c) MTL.fitCardText(c); });
+  });
+  poll();
+  setTimeout(checkHidden, 8000);
+})();
+</script>
+</body>
+</html>
